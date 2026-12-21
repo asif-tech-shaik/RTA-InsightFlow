@@ -1,0 +1,258 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3602 >>
+stream
+BT /F2 17.0 Tf 1 0 0 1 56.0 772.5 Tm (RTA-InsightFlow -- Failing Test Cases) Tj ET
+BT /F3 10.5 Tf 1 0 0 1 56.0 746.2 Tm (RTA_Failure_Tests.py -- test case reference and developer fix guide) Tj ET
+BT /F1 9.0 Tf 1 0 0 1 56.0 729.9 Tm (File: /Users/sirisha.s0910@gmail.com/RTA-InsightFlow/RTA_Failure_Tests.py \(workspace file id) Tj ET
+BT /F1 9.0 Tf 1 0 0 1 56.0 717.4 Tm (2960909895003092\)) Tj ET
+BT /F1 9.0 Tf 1 0 0 1 56.0 702.9 Tm (Generated: 21 Dec 2026 | Suite: 10 test cases, all engineered to FAIL) Tj ET
+BT /F2 12.5 Tf 1 0 0 1 56.0 673.5 Tm (1. Purpose) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 654.2 Tm (RTA_Failure_Tests.py exercises the pipeline's FAILURE path. Each test case asserts one RTA) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 641.2 Tm (data-quality rule -- the same rules RTA_Pipeline_Common enforces in Silver and RTA_Gold_Load) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 628.2 Tm (enforces in Gold -- against fixture rows that deliberately break the rule. The suite uses the) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 615.2 Tm (same minimal framework and the same contract as RTA_Pipeline_Tests: every test runs, every) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 602.2 Tm (failure is collected, and the summary block raises a RuntimeError naming each failed test so the) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 589.2 Tm (run itself ends FAILED \(inside a job, this also fires the on-failure alert\). Even if all) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 576.2 Tm (fixtures unexpectedly passed, the file still raises, so any run of this file ALWAYS fails. It is) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 563.2 Tm (a failure demo: do not add it to any flow whose success you care about.) Tj ET
+BT /F2 12.5 Tf 1 0 0 1 56.0 533.5 Tm (2. How to run / reproduce the failure) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 514.2 Tm (Notebook cell: %run ./RTA_Failure_Tests.py or Job task: a Python-script task pointing at this) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 501.2 Tm (file.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 484.2 Tm (Expected outcome: the run FAILS with 'RuntimeError: 10 test\(s\) failed: ...' followed by every) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 471.2 Tm (test name and its error. Verified 21 Dec 2026 by executing the suite: 10 of 10 test cases fail) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 458.2 Tm (by construction. The file is self-contained pure Python -- no Spark session, no config file, no) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 445.2 Tm (volume paths -- so it fails deterministically on any compute.) Tj ET
+BT /F2 12.5 Tf 1 0 0 1 56.0 415.5 Tm (3. Test inventory) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 396.2 Tm (1. bronze_reconciliation_invariant -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 379.2 Tm (2. no_duplicate_transaction_ids -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 362.2 Tm (3. transaction_type_is_valid -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 345.2 Tm (4. transaction_status_is_valid -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 328.2 Tm (5. folio_number_format -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 311.2 Tm (6. transaction_date_is_parseable -- ValueError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 294.2 Tm (7. business_key_is_not_a_null_token -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 277.2 Tm (8. financial_invariant -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 260.2 Tm (9. settlement_not_before_transaction -- AssertionError) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 243.2 Tm (10. gold_excludes_pii -- AssertionError) Tj ET
+BT /F2 12.5 Tf 1 0 0 1 56.0 213.5 Tm (4. Test case details and developer fixes) Tj ET
+BT /F1 8 Tf 1 0 0 1 85.5 42.0 Tm (RTA-InsightFlow / RTA_Failure_Tests.py -- page 1 of 5) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3821 >>
+stream
+BT /F2 10.5 Tf 1 0 0 1 56.0 765.5 Tm (1. bronze_reconciliation_invariant) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 745.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 732.2 Tm (Reconciliation invariant: every Bronze row must be accounted for in Silver -- bronze_rows) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 719.2 Tm (must equal valid_rows + rejected_rows \(nothing silently lost between layers\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 700.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 686.8 Tm (100 Bronze rows, but Silver reports 90 valid + 8 rejected = 98 accounted for \(2 rows lost\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 667.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 654.6 Tm (AssertionError: reconciliation broken: 100 bronze != 90 valid + 8 rejected \(98\) -- rows lost) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 643.1 Tm (between Bronze and Silver) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 625.4 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 611.8 Tm (Reconcile the Silver watermark and counters: any row leaving Bronze must be either written to) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 598.8 Tm (silver transactions or to the rejection/quarantine table. Check for rows dropped by inner) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 585.8 Tm (joins, filter leakage, or a batch that failed between watermark updates.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 574.0 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 555.5 Tm (2. no_duplicate_transaction_ids) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 535.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 522.2 Tm (transaction_id must be unique in Silver \(duplicate financial records must not reach the fact) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 509.2 Tm (layer\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 490.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 476.8 Tm (Two fixture rows share the same transaction_id: TXNCA000000001.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 457.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 444.6 Tm (AssertionError: duplicate transaction_id reached Silver) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 426.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 413.2 Tm (Detect duplicates with a Window partitionBy\(transaction_id\) orderBy\(record_id\): keep the) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 400.2 Tm (earliest record and quarantine later ones with rejection_reason duplicate_transaction_id --) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 387.2 Tm (the strategy RTA_Pipeline_Common's silver_transform already applies.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 375.5 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 357.0 Tm (3. transaction_type_is_valid) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 337.4 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 323.8 Tm (transaction_type must be one of PURCHASE, REDEMPTION, SIP, SWITCH_IN, SWITCH_OUT,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 310.8 Tm (DIVIDEND_REINVESTMENT \(case-normalized before the check\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 291.9 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 278.2 Tm (transaction_type = 'REFUND' \(not in the whitelist\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 259.4 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 246.1 Tm (AssertionError: invalid transaction_type 'REFUND' passed validation) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 228.4 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 214.8 Tm (Reject the row with rejection_reason invalid_transaction_type. If the RTA feed legitimately) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 201.8 Tm (introduced REFUND, add it to VALID_TRANSACTION_TYPES in RTA_Pipeline_Common and review) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 188.8 Tm (downstream Gold aggregations for the new type.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 177.0 Tm () Tj ET
+BT /F1 8 Tf 1 0 0 1 85.5 42.0 Tm (RTA-InsightFlow / RTA_Failure_Tests.py -- page 2 of 5) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 3157 >>
+stream
+BT /F2 10.5 Tf 1 0 0 1 56.0 765.5 Tm (4. transaction_status_is_valid) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 745.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 732.2 Tm (transaction_status must be one of SUCCESS, PENDING, REJECTED.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 713.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 699.8 Tm (transaction_status = 'CANCELLED' \(not in the whitelist\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 680.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 667.6 Tm (AssertionError: invalid transaction_status 'CANCELLED' passed validation) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 649.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 636.2 Tm (Reject with invalid_transaction_status and verify the source extract's status vocabulary /) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 623.2 Tm (mapping table has not drifted from the contract.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 611.5 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 593.0 Tm (5. folio_number_format) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 573.4 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 559.8 Tm (folio_number must match the pattern ^FOL\\d{8}$ \(companion patterns: investor ^INV\\d{7}$,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 546.8 Tm (scheme ^SC\\d{4}$, transaction ^TXN\(CA|KF\)\\d{9}$\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 527.9 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 514.2 Tm (folio_number = 'FOL999' \(only 3 digits; needs 8\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 495.4 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 482.1 Tm (AssertionError: folio_number 'FOL999' violates ^FOL\\d{8}$) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 464.4 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 450.8 Tm (Reject with invalid_key_format:folio_number and investigate why the source system produced a) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 437.8 Tm (short folio number \(truncation in the extract is the usual cause\).) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 426.0 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 407.5 Tm (6. transaction_date_is_parseable) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 387.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 374.2 Tm (transaction_date must be a real calendar date parseable as dd/MM/yyyy.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 355.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 341.8 Tm (transaction_date = '31/02/2026' \(February 31 does not exist\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 322.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 309.6 Tm (ValueError: day is out of range for month) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 291.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 278.2 Tm (In the pipeline use try_to_date\(...\) so invalid dates become NULL and the row is rejected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 265.2 Tm (with invalid_date:transaction_date instead of the job crashing. Plain to_date with a pattern) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 252.2 Tm (throws CANNOT_PARSE_TIMESTAMP under serverless ANSI mode.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 240.5 Tm () Tj ET
+BT /F1 8 Tf 1 0 0 1 85.5 42.0 Tm (RTA-InsightFlow / RTA_Failure_Tests.py -- page 3 of 5) Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3499 >>
+stream
+BT /F2 10.5 Tf 1 0 0 1 56.0 765.5 Tm (7. business_key_is_not_a_null_token) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 745.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 732.2 Tm (A business key \(here investor_id\) must not be a null token; tokens are compared) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 719.2 Tm (case-insensitively after trimming: '', 'null', 'none', 'n/a', 'na', 'nan'.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 700.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 686.8 Tm (investor_id = 'N/A' \(mixed case -- must still be caught by the normalized check\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 667.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 654.6 Tm (AssertionError: business key 'N/A' is a null token and must not pass) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 636.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 623.2 Tm (Normalize the value with .strip\(\).lower\(\) before the NULL_TOKENS check, then reject with) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 610.2 Tm (missing_business_key. Never compare raw strings: 'N/A' slips past a lowercase-only token) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 597.2 Tm (list.) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 585.5 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 567.0 Tm (8. financial_invariant) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 547.4 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 533.8 Tm (Financial invariant: |net_amount - \(gross_amount + stamp_duty\)| must be <= 0.02 \(tolerance) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 520.8 Tm (for rounding\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 501.9 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 488.2 Tm (gross_amount 1000.00 + stamp_duty 10.00 = 1010.00 but net_amount is 900.00 \(off by 110.00\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 469.4 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 456.1 Tm (AssertionError: financial mismatch 110.00 exceeds tolerance 0.02) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 438.4 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 424.8 Tm (Recompute net_amount at the source or reject with financial_mismatch. A gap this large) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 411.8 Tm (signals a broken amount derivation \(wrong units, missing field, or a mis-mapped stamp duty) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 398.8 Tm (column\).) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 387.0 Tm () Tj ET
+BT /F2 10.5 Tf 1 0 0 1 56.0 368.5 Tm (9. settlement_not_before_transaction) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 348.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 335.2 Tm (settlement_date must not precede transaction_date.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 316.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 302.8 Tm (transaction_date 2026-11-02 with settlement_date 2026-11-01 \(one day earlier\).) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 283.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 270.6 Tm (AssertionError: settlement_date precedes transaction_date) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 252.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 239.2 Tm (The real pipeline flags rather than rejects this: add dq_flags) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 226.2 Tm ('settlement_before_transaction' and is_suspicious = true, and ask the RTA why settlement) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 213.2 Tm (predates the trade \(typical causes: timezone offsets or extract ordering\).) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 201.5 Tm () Tj ET
+BT /F1 8 Tf 1 0 0 1 85.5 42.0 Tm (RTA-InsightFlow / RTA_Failure_Tests.py -- page 4 of 5) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 1956 >>
+stream
+BT /F2 10.5 Tf 1 0 0 1 56.0 765.5 Tm (10. gold_excludes_pii) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 745.9 Tm (Rule asserted) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 732.2 Tm (Gold dimensions and fact must contain no PII columns: pan, pan_hash, bank_account,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 719.2 Tm (bank_account_hash, email, email_id, mobile, mobile_number, address, ifsc, account_number,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 706.2 Tm (nominee_name.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 687.4 Tm (Fixture / violation injected) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 673.8 Tm (Gold fact schema includes the column pan_hash.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 654.9 Tm (Observed failure \(verified\)) Tj ET
+BT /F4 8.5 Tf 1 0 0 1 68.0 641.6 Tm (AssertionError: Gold fact leaked PII columns: ['pan_hash']) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 68.0 623.9 Tm (Developer fix) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 610.2 Tm (Remove the PII column from the fact/dimension builders in RTA_Gold_Load. Keep only surrogate) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 597.2 Tm (keys and the non-identifying values allowed by the design; rerun the PII scan \(a positive) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 68.0 584.2 Tm (control should still catch planted PII\).) Tj ET
+BT /F1 4 Tf 1 0 0 1 56.0 572.5 Tm () Tj ET
+BT /F2 12.5 Tf 1 0 0 1 56.0 546.5 Tm (5. Note for developers) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 527.2 Tm (In the real pipeline these rules are already implemented in RTA_Pipeline_Common and) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 514.2 Tm (RTA_Gold_Load. The fixes above describe the correct behavior to verify when a corresponding test) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 501.2 Tm (fails in RTA_Pipeline_Tests against real data. RTA_Failure_Tests itself is deliberately broken) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 56.0 488.2 Tm (fixture data: fix the data or the pipeline, never the assertion, unless the rule itself changed.) Tj ET
+BT /F1 8 Tf 1 0 0 1 85.5 42.0 Tm (RTA-InsightFlow / RTA_Failure_Tests.py -- page 5 of 5) Tj ET
+
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000142 00000 n 
+0000000239 00000 n 
+0000000341 00000 n 
+0000000446 00000 n 
+0000000541 00000 n 
+0000000697 00000 n 
+0000004351 00000 n 
+0000004508 00000 n 
+0000008382 00000 n 
+0000008540 00000 n 
+0000011750 00000 n 
+0000011908 00000 n 
+0000015460 00000 n 
+0000015618 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+17627
+%%EOF
